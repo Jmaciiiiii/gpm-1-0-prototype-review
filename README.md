@@ -10,10 +10,10 @@
 2. 在两份文档中追加版本记录。
 3. 运行 `python scripts/sync_release.py` 同步发布内容。
 4. 运行 `python scripts/check_release.py` 检查结构并生成评审压缩包。
-5. 提交并推送至私有 GitHub 仓库。
+5. 提交，并通过 `python scripts/push_via_github_api.py` 发布至私有 GitHub 仓库；普通 Git HTTPS 可用时也可以 `git push origin main`。
 6. GitHub Actions 生成可下载制品；配置 Cloudflare 凭据后同步发布受控公网地址。
 
-如果 Git HTTPS 被网络阻断，可运行 `python scripts/push_via_github_api.py`，通过已登录的 GitHub CLI API 发布当前本地提交。
+当前环境会阻断 Git HTTPS，因此本仓库默认使用 GitHub CLI API 发布当前本地提交。
 
 ## 目录
 
