@@ -2774,6 +2774,7 @@
 
 
 
+
 <!DOCTYPE html>
 
 <html lang="zh-CN" data-page-node-id="ym1tor0dPegbGAILaCpU5s">
@@ -4276,6 +4277,57 @@
 
 </style>
 
+
+<style id="unified-batch-navigation">
+  .app > .side {
+    width: 184px !important;
+    flex: 0 0 184px !important;
+    align-self: stretch;
+    margin: 8px 0 8px 8px;
+    padding: 10px 6px;
+    color: #bdcad8;
+    background: linear-gradient(180deg, #14263b 0%, #193047 100%) !important;
+    border: 1px solid #30475e;
+    border-radius: 14px;
+    box-shadow: 0 6px 20px rgba(20, 38, 59, 0.18);
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+  .app > .side .side-group {
+    margin: 0;
+    padding: 0;
+  }
+  .app > .side .side-item {
+    min-height: 34px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin: 0;
+    padding: 7px 10px;
+    color: #edf4fb;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .app > .side .side-sub {
+    min-height: 32px;
+    display: flex;
+    align-items: center;
+    margin: 2px 3px;
+    padding: 6px 10px 6px 24px;
+    color: #bdcad8;
+    background: rgba(255, 255, 255, 0.025);
+    border-radius: 7px;
+    font-size: 12px;
+  }
+  .app > .side .side-sub.active {
+    color: #fff;
+    background: #1677ff;
+    box-shadow: 0 2px 7px rgba(22, 119, 255, 0.28);
+    font-weight: 500;
+  }
+</style>
 
 <style id="unified-batch-navigation">
   .app > .side {
@@ -7603,6 +7655,7 @@ route();
   
   
   
+  
   </template>
   <template id="grade-source">
 <!DOCTYPE html>
@@ -7705,9 +7758,9 @@ route();
       width: 30px;
       height: 30px;
       color: #526474;
-      background: #f2f5f8;
-      border: 0;
-      border-radius: 5px;
+      background: #fff;
+      border: 1px solid #cdd5de;
+      border-radius: 4px;
     }
     #exam-grade-config-prototype .egc-crumb { color: #8290a0; }
     #exam-grade-config-prototype .egc-crumb b { color: #34485c; font-weight: 500; }
@@ -7737,12 +7790,13 @@ route();
       border-bottom: 1px solid var(--egc-line);
     }
     #exam-grade-config-prototype .egc-tab {
-      padding: 6px 13px;
-      color: #68798a;
-      background: #f5f7fa;
+      padding: 6px 12px;
+      color: #596572;
+      background: transparent;
+      border: 0;
       border-radius: 4px 4px 0 0;
     }
-    #exam-grade-config-prototype .egc-tab.active { color: var(--egc-blue); background: #eaf4ff; font-weight: 500; }
+    #exam-grade-config-prototype .egc-tab.active { color: var(--egc-blue); background: #e9f4ff; font-weight: 500; }
     #exam-grade-config-prototype .egc-content {
       flex: 1;
       min-height: 0;
@@ -8059,7 +8113,7 @@ route();
     <main class="egc-main">
       <header class="egc-topbar">
         <button class="egc-menu-btn" type="button">☰</button>
-        <div class="egc-crumb">首页 / <span id="egc-crumb-group">基础配置</span> / <b id="egc-crumb-page">等次评定规则</b></div>
+        <div class="egc-crumb">首页 / 绩效管理 / 得分总览 / <b id="egc-crumb-page">等次评定规则</b></div>
         <div class="egc-top-actions"><span>⌕</span><span>⛶</span><span>♢</span><span class="egc-avatar">管</span></div>
       </header>
       <nav class="egc-tabs">
@@ -8193,7 +8247,6 @@ route();
         root.querySelectorAll(".egc-tabs .egc-tab").forEach((node) => {
           if (node.id) node.classList.toggle("active", node.id === `egc-tab-${page}`);
         });
-        $("#egc-crumb-group").textContent = page === "rule" ? "基础配置" : "系统管理";
         $("#egc-crumb-page").textContent = page === "rule" ? "等次评定规则" : "字典管理";
       }
 
