@@ -1,11 +1,11 @@
 {
-  "version": "V1.6",
-  "builtAt": "2026-12-30T09:35:25.691182+00:00",
+  "version": "V1.7",
+  "builtAt": "2026-12-30T09:37:00.268904+00:00",
   "files": {
-    "BUILD_INFO.json": "ca556b1c39abc68984e9524303cc04cfac088235ea1a2961237dc64c35134ae8",
-    "deliverables/ai-development-handoff.md": "60000f6bf770ddb367278c6cfaebdff7da1cb9cd21cc5ffc5866c2e2396184ca",
-    "deliverables/prd-score-overview.docx": "00025d9ef52f15a6ce8fea91dbda84da21b2c3f4fcbb6d35a0a63feb27392a11",
-    "index.html": "7b35f70c1a630dc2094ecb4b21d34aaff44e1057009a173a721ebe1f7bf727a7",
+    "BUILD_INFO.json": "b76602ec865669347d7a55979c5dae8179d9a92fa5180340cb987deba847d592",
+    "deliverables/ai-development-handoff.md": "1192115aa4d85f9eff47d8851745f3e1d47df448110abd31b39347091b5f654b",
+    "deliverables/prd-score-overview.docx": "0f14713ba7d8232c861c4a6d97b096ca4d01409f4e3e932c7f0cfde4fecd5cef",
+    "index.html": "09067755f2ac3db81b36e7f650360fe8124812b68779bff4809948aec470d4c6",
     "评审使用说明.txt": "926e58d105204b11ac10ad25a3c314b4a9761d373bd127baa9ec03e3134ad7fd"
   }
 }
