@@ -1557,10 +1557,10 @@
           <i data-lucide="bar-chart-3" aria-hidden="true"></i><span>得分总览</span>
         </div>
         <div class="psm-nav-child level-2" id="nav-year" role="button" aria-label="年度得分总览" tabindex="0">
-          <i data-lucide="calendar-days" aria-hidden="true"></i><span>年度得分总览</span>
+          <span>年度得分总览</span>
         </div>
         <div class="psm-nav-child level-2 active" id="nav-quarter" role="button" aria-label="季度得分总览">
-          <i data-lucide="list-filter" aria-hidden="true"></i><span>季度得分总览</span>
+          <span>季度得分总览</span>
         </div>
       </div>
       <div class="psm-nav-group">
@@ -2827,6 +2827,7 @@
 </html>
   </template>
   <template id="batch-source">
+
 
 
 
@@ -4338,6 +4339,57 @@
 
 </style>
 
+
+<style id="unified-batch-navigation">
+  .app > .side {
+    width: 184px !important;
+    flex: 0 0 184px !important;
+    align-self: stretch;
+    margin: 8px 0 8px 8px;
+    padding: 10px 6px;
+    color: #bdcad8;
+    background: linear-gradient(180deg, #14263b 0%, #193047 100%) !important;
+    border: 1px solid #30475e;
+    border-radius: 14px;
+    box-shadow: 0 6px 20px rgba(20, 38, 59, 0.18);
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+  .app > .side .side-group {
+    margin: 0;
+    padding: 0;
+  }
+  .app > .side .side-item {
+    min-height: 34px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin: 0;
+    padding: 7px 10px;
+    color: #edf4fb;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .app > .side .side-sub {
+    min-height: 32px;
+    display: flex;
+    align-items: center;
+    margin: 2px 3px;
+    padding: 6px 10px 6px 24px;
+    color: #bdcad8;
+    background: rgba(255, 255, 255, 0.025);
+    border-radius: 7px;
+    font-size: 12px;
+  }
+  .app > .side .side-sub.active {
+    color: #fff;
+    background: #1677ff;
+    box-shadow: 0 2px 7px rgba(22, 119, 255, 0.28);
+    font-weight: 500;
+  }
+</style>
 
 <style id="unified-batch-navigation">
   .app > .side {
@@ -7864,6 +7916,7 @@ route();
 </html>
 
 
+  
   
   
   
