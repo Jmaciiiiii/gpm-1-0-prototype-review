@@ -2,7 +2,7 @@
 
 ## 研发交付说明（AI可开发版）
 
-**交付版本：** V2.4  
+**交付版本：** V2.5  
 **更新日期：** 2026-12-30  
 **适用系统：** 绩效中心1.0  
 **原型入口：** `绩效中心1.0统一原型/index.html`  
@@ -32,6 +32,7 @@
 | V2.2 | 2026-12-30 | 明确季度与年度差异通过绑定不同等次字典实现；年度页面读取年度评价等次字典，规则页按所选字典动态展示等次项 | 字典管理、等次规则、年度总览 |
 | V2.3 | 2026-12-31 | 规则评价类型切换季度或年度时，自动绑定对应的默认等次字典并刷新字典项；仍允许手动改选其他字典 | 等次评定规则配置 |
 | V2.4 | 2026-12-31 | 年度得分总览样例恢复与季度相同的等次显示；不同字典的差异仅在等次规则配置页体现 | 年度得分总览、等次规则 |
+| V2.5 | 2026-12-31 | 年度规则增加年度总分口径、候选资格、排序与同分、限制与否决；每个字段增加可点击说明；实例弹窗按当前规则生成候选和等次结果 | 等次评定规则配置 |
 
 > 后续每次修改必须在本表追加版本记录，写明变更内容、原因和受影响模块；正文相应变更不得覆盖历史版本记录。
 
@@ -565,6 +566,16 @@ scheme_id
 score_type          quarter / year
 grade_dictionary    exam_grade
 basis_type          department_rank / group_rank / all_rank
+total_mode          q4 / average / weighted
+quarter_weights
+eligibility_mode    none / excellent_count / no_unqualified / combined
+min_excellent_count
+primary_sort         annual_score / excellent_count / grade_points / q4_score
+primary_direction
+secondary_sort
+secondary_direction
+tie_mode             next / manual / all_enter
+veto_mode            none / unqualified / score_threshold
 rounding_method     floor / ceil / halfup
 version
 effective_date
@@ -669,6 +680,8 @@ FOURTH_CLASS   四等
 - 占比合计不是100%时显示错误状态。
 - 点击取值方式旁的小图标，在弹窗中展示计算示例。
 - 新增或删除后卡片编号和摘要同步更新；点击底部保存显示保存结果。
+- 每个字段旁的问号可打开说明气泡，点击外部或按Esc关闭。
+- 年度规则实例弹窗按当前配置展示年度总分口径、第一排序、候选资格、模拟人员名单和模拟结果。
 
 ## 15. 待业务确认
 
