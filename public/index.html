@@ -1965,7 +1965,6 @@
       });
 
       const grades = ["优秀", "合格", "基本合格", "不合格"];
-      const annualGrades = ["一等", "二等", "三等", "四等"];
       let activeView = "quarter";
       let keyword = "";
       let selectedOrg = "all";
@@ -2063,7 +2062,7 @@
             .sort((a, b) => departmentYearRanks[a.id] - departmentYearRanks[b.id]);
           const quota = Math.floor(members.length * 0.2 + 0.5);
           members.forEach((person, index) => {
-            result[person.id] = index < quota ? "一等" : "二等";
+            result[person.id] = index < quota ? "优秀" : "合格";
           });
         });
         return result;
@@ -2473,9 +2472,7 @@
         activeRuleTrigger = trigger;
         const ratio = trigger.dataset.gradeRatio || "20";
         const label = trigger.dataset.gradeLabel || "季度";
-        const dictionaryText = label === "年度"
-          ? "年度评价等次（一等、二等、三等、四等）"
-          : "评价等次（优秀、合格、基本合格、不合格）";
+        const dictionaryText = "评价等次（优秀、合格、基本合格、不合格）";
         $("#grade-tooltip-title").textContent = `${label}等次自动评定规则`;
         $("#grade-tooltip-main").textContent = `使用${dictionaryText}。按部门人数 × ${ratio}% 四舍五入确定前一等次名额；部门内按总分从高到低分配，其余进入后一等次。${label}等次由${label}规则独立计算，不沿用其他评价的等次。`;
         positionRuleTooltip();
@@ -2595,7 +2592,7 @@
               <span class="psm-grade-shell">
                 <span class="psm-grade-dot" data-grade="${grade}" aria-hidden="true"></span>
                 <select class="psm-grade-select" data-year-grade="${person.id}" data-grade="${grade}" aria-label="${person.name}年度等次">
-                  ${annualGrades.map((option) => `<option ${option === grade ? "selected" : ""}>${option}</option>`).join("")}
+                  ${grades.map((option) => `<option ${option === grade ? "selected" : ""}>${option}</option>`).join("")}
                 </select>
               </span>
               ${isManual ? '<span class="psm-manual-mark">已手工调整</span>' : ""}
@@ -2885,6 +2882,7 @@
 </html>
   </template>
   <template id="batch-source">
+
 
 
 
@@ -4404,6 +4402,57 @@
 
 </style>
 
+
+<style id="unified-batch-navigation">
+  .app > .side {
+    width: 184px !important;
+    flex: 0 0 184px !important;
+    align-self: stretch;
+    margin: 8px 0 8px 8px;
+    padding: 10px 6px;
+    color: #bdcad8;
+    background: linear-gradient(180deg, #14263b 0%, #193047 100%) !important;
+    border: 1px solid #30475e;
+    border-radius: 14px;
+    box-shadow: 0 6px 20px rgba(20, 38, 59, 0.18);
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+  .app > .side .side-group {
+    margin: 0;
+    padding: 0;
+  }
+  .app > .side .side-item {
+    min-height: 34px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin: 0;
+    padding: 7px 10px;
+    color: #edf4fb;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .app > .side .side-sub {
+    min-height: 32px;
+    display: flex;
+    align-items: center;
+    margin: 2px 3px;
+    padding: 6px 10px 6px 24px;
+    color: #bdcad8;
+    background: rgba(255, 255, 255, 0.025);
+    border-radius: 7px;
+    font-size: 12px;
+  }
+  .app > .side .side-sub.active {
+    color: #fff;
+    background: #1677ff;
+    box-shadow: 0 2px 7px rgba(22, 119, 255, 0.28);
+    font-weight: 500;
+  }
+</style>
 
 <style id="unified-batch-navigation">
   .app > .side {
@@ -8338,6 +8387,7 @@ route();
 </html>
 
 
+  
   
   
   
